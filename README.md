@@ -1,4 +1,29 @@
-# AI Sales Platform — Demo
+Team Name: Cookies
+Project Name: SalesPilot AI – Autonomous AI Sales Employee
+Track: AI / Generative AI
+
+Team Lead:
+Shourya Gaur
+Role: Team Lead & Backend/AI Architect
+Contact: +91 6388544535
+
+Team Members:
+
+1. Samriddhi Tripathi
+   Role: AI Research & Voice AI Engineer
+   Contact: +91 9580883197
+
+2. Yash Pratap Singh
+   Role: Frontend & UI/UX Developer
+   Contact: +91 9415392155
+
+3. Nishtha Shukla
+   Role: Sales Strategy, WhatsApp & Documentation
+   Contact: +91 9569989288
+
+
+
+# SalesPilot AI — Demo
 
 An autonomous multi-agent AI sales employee: it interviews you about your
 business, brings in leads, qualifies and researches them, writes
