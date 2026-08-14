@@ -1,0 +1,240 @@
+/* ============================================================
+   Design tokens — "Field Office" theme.
+   The product is an AI employee that goes out and works a
+   territory of leads, so the visual language borrows from a
+   sales rep's field kit: a manila/ledger paper base, a stamped
+   ink accent for status, and a monospaced "wire" face for data
+   (scores, phone numbers, pipeline stages) vs. a warm serif for
+   the conversational parts (onboarding chat, pitches).
+   ============================================================ */
+:root {
+  --paper: #efe9dd;
+  --paper-raised: #f8f4ea;
+  --ink: #2b2620;
+  --ink-soft: #6b6255;
+  --stamp: #a13d2c;      /* terracotta-red ink-stamp accent, used sparingly */
+  --stamp-soft: #a13d2c22;
+  --pine: #3c5443;       /* used for "won"/positive states */
+  --pine-soft: #3c544322;
+  --line: #d9d0bd;
+  --amber: #b6862c;
+
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-body: Georgia, 'Iowan Old Style', serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+/* --- Header / masthead --- */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+.masthead h1 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-transform: uppercase;
+}
+.masthead .tagline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.status-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--ink);
+  padding: 3px 9px;
+  border-radius: 3px;
+  color: var(--ink-soft);
+}
+.status-chip.online { border-color: var(--pine); color: var(--pine); }
+
+/* --- Tabs --- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  padding: 9px 16px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  border-radius: 4px 4px 0 0;
+}
+.tab-btn.active {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: bold;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.card .hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: -8px 0 14px;
+}
+
+/* --- Buttons / inputs --- */
+button {
+  font-family: var(--font-mono);
+  background: var(--ink);
+  color: var(--paper-raised);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+button:hover { background: var(--stamp); }
+button:disabled { background: var(--line); cursor: not-allowed; }
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+button.secondary:hover { border-color: var(--stamp); color: var(--stamp); background: transparent; }
+
+input[type=text], input[type=email], input[type=password], select, textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+textarea { resize: vertical; }
+
+/* --- Onboarding chat --- */
+.chat-window {
+  height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  background: #fffdf8;
+  margin-bottom: 12px;
+}
+.chat-msg { margin-bottom: 12px; max-width: 80%; }
+.chat-msg.assistant {
+  font-style: italic;
+}
+.chat-msg.user {
+  margin-left: auto;
+  text-align: right;
+}
+.chat-msg .bubble {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--pine-soft);
+}
+.chat-msg.user .bubble { background: var(--stamp-soft); }
+.chat-row { display: flex; gap: 8px; }
+.chat-row input { flex: 1; }
+
+/* --- Profile summary --- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.profile-grid .field { border-left: 2px solid var(--stamp); padding-left: 10px; }
+.profile-grid .field b { display: block; color: var(--ink-soft); font-weight: normal; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.5px; }
+
+/* --- Leads table --- */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); text-transform: uppercase; font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.5px; }
+.priority-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 10px; text-transform: uppercase; }
+.priority-high { background: var(--stamp-soft); color: var(--stamp); }
+.priority-medium { background: #b6862c22; color: var(--amber); }
+.priority-low { background: var(--line); color: var(--ink-soft); }
+
+/* --- Pipeline board --- */
+.pipeline-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; overflow-x: auto; }
+.pipeline-col { background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; padding: 8px; min-width: 130px; }
+.pipeline-col h3 { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; margin: 0 0 8px; color: var(--ink-soft); text-align: center; }
+.pipeline-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font-size: 11.5px; margin-bottom: 6px; }
+
+/* --- Metric tiles --- */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.metric-tile { border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: #fffdf8; }
+.metric-tile .value { font-family: var(--font-display); font-size: 26px; color: var(--stamp); }
+.metric-tile .label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: var(--ink-soft); letter-spacing: 0.5px; }
+
+.empty-state { text-align: center; padding: 40px 20px; color: var(--ink-soft); font-style: italic; }
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.pill-row button { padding: 6px 12px; font-size: 11px; }
+
+pre.material {
+  white-space: pre-wrap;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+@media (max-width: 720px) {
+  .pipeline-board { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
+}

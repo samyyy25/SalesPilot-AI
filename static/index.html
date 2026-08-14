@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Sales Platform — Field Console</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="masthead">
+    <div>
+      <h1>The Field Console</h1>
+      <div class="tagline">Your AI sales employee — onboarding · leads · outreach · CRM</div>
+    </div>
+    <div id="statusChip" class="status-chip">connecting…</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="onboarding">1 · Onboarding</button>
+    <button class="tab-btn" data-tab="leads">2 · Leads</button>
+    <button class="tab-btn" data-tab="pipeline">3 · Run Pipeline</button>
+    <button class="tab-btn" data-tab="outreach">4 · Outreach</button>
+    <button class="tab-btn" data-tab="voice">5 · Voice</button>
+    <button class="tab-btn" data-tab="whatsapp">6 · WhatsApp</button>
+    <button class="tab-btn" data-tab="crm">7 · CRM Board</button>
+    <button class="tab-btn" data-tab="analytics">8 · Analytics</button>
+  </div>
+
+  <!-- 1. ONBOARDING -->
+  <div class="tab-panel active" id="panel-onboarding">
+    <div class="card">
+      <h2>Tell your AI employee about the business</h2>
+      <div class="hint">No forms — just answer naturally, like you're briefing a new hire.</div>
+      <div class="chat-window" id="chatWindow"></div>
+      <div class="chat-row">
+        <input type="text" id="chatInput" placeholder="Type your answer and press Enter…" />
+        <button id="chatSendBtn">Send</button>
+      </div>
+    </div>
+    <div class="card" id="profileCard" style="display:none;">
+      <h2>Company Profile (saved to memory)</h2>
+      <div class="profile-grid" id="profileGrid"></div>
+    </div>
+  </div>
+
+  <!-- 2. LEADS -->
+  <div class="tab-panel" id="panel-leads">
+    <div class="card">
+      <h2>Bring in leads</h2>
+      <div class="hint">Upload a CSV, or let your AI employee generate demo leads to try the platform right now.</div>
+      <div class="pill-row">
+        <button id="demoLeadsBtn">Generate demo leads</button>
+        <label class="secondary" style="display:inline-block;">
+          <button id="csvBtnLabel" class="secondary" type="button">Upload CSV</button>
+          <input type="file" id="csvFile" accept=".csv" style="display:none;" />
+        </label>
+      </div>
+      <div id="leadsTableWrap"><div class="empty-state">No leads yet — generate demo leads or upload a CSV.</div></div>
+    </div>
+  </div>
+
+  <!-- 3. PIPELINE -->
+  <div class="tab-panel" id="panel-pipeline">
+    <div class="card">
+      <h2>Run the full agent pipeline</h2>
+      <div class="hint">
+        Runs, in order: Lead Qualification → Research → Sales Pitch → CRM → Analytics,
+        all orchestrated by LangGraph over the shared state.
+      </div>
+      <button id="runPipelineBtn">Run pipeline now</button>
+      <div id="pipelineStatus" style="margin-top:12px; font-family: var(--font-mono); font-size: 12.5px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. OUTREACH -->
+  <div class="tab-panel" id="panel-outreach">
+    <div class="card">
+      <h2>Personalized sales material</h2>
+      <div class="hint">Generated per lead after the pipeline runs, using company memory + research.</div>
+      <div id="outreachWrap"><div class="empty-state">Run the pipeline first to generate outreach material.</div></div>
+    </div>
+  </div>
+
+  <!-- 5. VOICE -->
+  <div class="tab-panel" id="panel-voice">
+    <div class="card">
+      <h2>Simulated voice call</h2>
+      <div class="hint">
+        Text stands in for speech (STT/TTS simulated). Swap in Twilio Voice, LiveKit,
+        or Vapi later behind the same interface.
+      </div>
+      <select id="voiceLeadSelect" style="margin-bottom:10px;"></select>
+      <div class="chat-window" id="voiceWindow"></div>
+      <div class="chat-row">
+        <input type="text" id="voiceInput" placeholder="Say something as the lead…" />
+        <button id="voiceSendBtn">Speak</button>
+      </div>
+      <div class="pill-row" style="margin-top:10px;">
+        <button id="endCallBtn" class="secondary">End call &amp; summarize</button>
+      </div>
+      <div id="callSummary" style="font-size:13px;"></div>
+    </div>
+  </div>
+
+  <!-- 6. WHATSAPP -->
+  <div class="tab-panel" id="panel-whatsapp">
+    <div class="card">
+      <h2>WhatsApp automation</h2>
+      <div class="hint">Simulated send — plug in Twilio Sandbox or WhatsApp Cloud API later.</div>
+      <select id="waLeadSelect" style="margin-bottom:10px;"></select>
+      <select id="waMessageType" style="margin-bottom:10px;">
+        <option value="first_message">First message</option>
+        <option value="follow_up">Follow-up</option>
+        <option value="reminder">Reminder</option>
+        <option value="meeting_confirmation">Meeting confirmation</option>
+        <option value="offer">Offer</option>
+        <option value="re_engagement">Re-engagement</option>
+      </select>
+      <button id="waSendBtn">Send message</button>
+      <div id="waHistory" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- 7. CRM BOARD -->
+  <div class="tab-panel" id="panel-crm">
+    <div class="card">
+      <h2>Pipeline board</h2>
+      <div class="hint">Drag isn't wired up in this demo — use the move buttons on each card.</div>
+      <div class="pipeline-board" id="pipelineBoard"></div>
+    </div>
+  </div>
+
+  <!-- 8. ANALYTICS -->
+  <div class="tab-panel" id="panel-analytics">
+    <div class="card">
+      <h2>Performance dashboard</h2>
+      <button id="refreshAnalyticsBtn" class="secondary" style="margin-bottom:14px;">Refresh</button>
+      <div class="metrics-grid" id="metricsGrid"></div>
+      <p id="analyticsSummary" style="font-style:italic; margin-top:14px;"></p>
+    </div>
+  </div>
+
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
